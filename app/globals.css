@@ -1,0 +1,253 @@
+@import "tailwindcss";
+
+/* Tokens de la charte Sporting 241 v1.0 (fiche design 3.2) */
+:root {
+  --s241-navy: #000c30;
+  --s241-royal: #003a9b;
+  --s241-green: #00873a;
+  --s241-gold: #fcab0a;
+  --s241-cta: #ffc72c;
+  --s241-mist: #f2f5fb;
+  --s241-grad: linear-gradient(180deg, #193fa2 0%, #0a1741 100%);
+  --s241-radius: 14px;
+  --s241-glass: rgba(255, 255, 255, 0.08);
+  --s241-glass-border: rgba(255, 255, 255, 0.18);
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --color-navy: var(--s241-navy);
+  --color-royal: var(--s241-royal);
+  --color-brand-green: var(--s241-green);
+  --color-gold: var(--s241-gold);
+  --color-cta: var(--s241-cta);
+  --color-mist: var(--s241-mist);
+  --font-sans: var(--font-poppins), Arial, Helvetica, sans-serif;
+  --radius-card: var(--s241-radius);
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--s241-navy);
+}
+body {
+  background: transparent;
+  color: #fff;
+  font-family: var(--font-poppins), Arial, Helvetica, sans-serif;
+  line-height: 1.5;
+}
+
+/* Focus visible : jaune sur fond sombre, bleu roi sur fond clair */
+:focus-visible {
+  outline: 3px solid var(--s241-cta);
+  outline-offset: 3px;
+}
+.on-light :focus-visible {
+  outline-color: var(--s241-royal);
+}
+
+/* Titres d'affiche : Bold Italic, capitales */
+.display {
+  font-style: italic;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+
+/* Filet tricolore 3 px */
+.tricolor {
+  height: 3px;
+  background: linear-gradient(90deg, var(--s241-green) 0 33.3%, var(--s241-gold) 33.3% 66.6%, var(--s241-royal) 66.6%);
+}
+
+/* Carte en verre dépoli (repli en couleur unie si non supporté) */
+.glass {
+  background: rgba(10, 23, 65, 0.7);
+  border: 1px solid var(--s241-glass-border);
+  border-radius: var(--s241-radius);
+}
+@supports (backdrop-filter: blur(1px)) {
+  .glass {
+    background: var(--s241-glass);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+}
+
+/* Bouton : appui 0,96 puis anneau pulsé 300 ms (transform et opacity seulement) */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0 28px;
+  border-radius: 999px;
+  font-weight: 700;
+  text-align: center;
+  transition: transform 150ms var(--ease-soft), background-color 150ms, box-shadow 150ms;
+}
+.btn:active {
+  transform: scale(0.96);
+}
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 2px solid currentColor;
+  opacity: 0;
+  pointer-events: none;
+}
+.btn:active::after {
+  animation: pulse-ring 300ms var(--ease-soft);
+}
+@keyframes pulse-ring {
+  from { transform: scale(1); opacity: 0.6; }
+  to { transform: scale(1.12); opacity: 0; }
+}
+.btn-primary {
+  background: var(--s241-cta);
+  color: var(--s241-navy);
+  min-height: 56px;
+  box-shadow: 0 8px 24px -8px rgba(255, 199, 44, 0.55);
+}
+.btn-primary:hover { background: #ffd35a; }
+.btn-ghost {
+  border: 1.5px solid #fff;
+  color: #fff;
+}
+.btn-ghost:hover { background: rgba(255, 255, 255, 0.12); }
+
+/* Apparition au défilement : l'état caché n'existe que si JavaScript est actif */
+@media (scripting: enabled) {
+  .reveal:not(.in) {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  .reveal {
+    transition: opacity 500ms var(--ease-soft), transform 500ms var(--ease-soft);
+    transition-delay: var(--d, 0ms);
+  }
+  /* Image révélée par masque, une seule fois */
+  .mask-reveal:not(.in) {
+    clip-path: inset(0 100% 0 0);
+  }
+  .mask-reveal {
+    transition: clip-path 600ms var(--ease-soft);
+  }
+}
+
+/* Halo lent derrière le titre */
+@keyframes halo {
+  0%, 100% { transform: translate(-50%, 0) scale(1); }
+  50% { transform: translate(-50%, 0) scale(1.06); }
+}
+.halo { animation: halo 9s ease-in-out infinite; }
+
+/* Défilement des valeurs */
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+.marquee { animation: marquee 28s linear infinite; }
+
+/* Carrousel : accroche et élasticité native */
+.rail {
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.rail::-webkit-scrollbar { display: none; }
+.rail > * { scroll-snap-align: center; }
+
+/* Accordéon : hauteur animée par grille */
+.acc-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 300ms var(--ease-soft);
+}
+.acc-body[data-open="true"] { grid-template-rows: 1fr; }
+.acc-body > div { overflow: hidden; }
+
+/* Changement d'icône : fondu croisé 200 ms avec flou 2 px */
+.icon-swap > * {
+  position: absolute;
+  inset: 0;
+  transition: opacity 200ms, filter 200ms;
+}
+.icon-swap > [data-on="false"] { opacity: 0; filter: blur(2px); }
+
+/* ===== Fond dynamique global ===== */
+.bg-fixed-layer { position: fixed; inset: 0; z-index: -10; overflow: hidden; pointer-events: none; background: linear-gradient(180deg, #0a1741 0%, #000c30 60%, #000c30 100%); }
+.aurora { position: absolute; border-radius: 9999px; filter: blur(70px); opacity: .5; will-change: transform; }
+.aurora-1 { width: 60vmax; height: 60vmax; left: -20vmax; top: -15vmax; background: radial-gradient(circle, rgba(25,63,162,.9), transparent 65%); animation: drift1 24s ease-in-out infinite; }
+.aurora-2 { width: 45vmax; height: 45vmax; right: -15vmax; bottom: -10vmax; background: radial-gradient(circle, rgba(0,135,58,.45), transparent 65%); animation: drift2 30s ease-in-out infinite; }
+.aurora-3 { width: 35vmax; height: 35vmax; left: 30vw; top: 40vh; background: radial-gradient(circle, rgba(252,171,10,.22), transparent 65%); animation: drift1 36s ease-in-out infinite reverse; }
+@keyframes drift1 { 0%,100% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(8vmax,6vmax,0) scale(1.15); } }
+@keyframes drift2 { 0%,100% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(-9vmax,-5vmax,0) scale(1.1); } }
+.logo-wrap { position: absolute; right: -14vw; top: 18vh; width: min(92vw, 700px); aspect-ratio: 1; perspective: 1200px; transform: translate3d(0, calc(var(--sy, 0) * -0.14px), 0); will-change: transform; }
+@media (min-width: 900px) { .logo-wrap { right: 2vw; top: 10vh; } }
+.logo-halo { position: absolute; inset: -18%; border-radius: 9999px; background: radial-gradient(circle, rgba(79,123,255,.45) 0%, rgba(25,63,162,.18) 45%, transparent 70%); animation: halo-pulse 5s ease-in-out infinite; }
+@keyframes halo-pulse { 0%,100% { opacity: .55; transform: scale(.94); } 50% { opacity: 1; transform: scale(1.08); } }
+.logo-spin { position: relative; width: 100%; height: 100%; opacity: .22; animation: coin 22s linear infinite; transform-style: preserve-3d; filter: drop-shadow(0 0 40px rgba(79,123,255,.55)); will-change: transform; }
+@keyframes coin { from { transform: rotateY(0deg) rotateZ(-6deg); } to { transform: rotateY(360deg) rotateZ(-6deg); } }
+.sec-grad { background: linear-gradient(180deg, rgba(25,63,162,.82), rgba(10,23,65,.86)); }
+.progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 80; transform-origin: left; transform: scaleX(var(--p, 0)); background: linear-gradient(90deg, var(--s241-green), var(--s241-gold), #4f7bff); }
+
+/* ===== Hero : disque lumineux ===== */
+.disc { position: absolute; left: 50%; border-radius: 9999px; transform: translate3d(-50%, calc(var(--sy, 0) * -0.1px), 0); background: radial-gradient(circle at 50% 26%, rgba(150,185,255,.6) 0%, rgba(45,90,205,.5) 36%, rgba(8,22,72,.9) 70%); border: 1px solid rgba(255,255,255,.22); box-shadow: 0 0 140px 30px rgba(79,123,255,.3), inset 0 0 90px rgba(255,255,255,.12); will-change: transform; }
+.disc-ring { position: absolute; inset: -4%; border-radius: 9999px; background: conic-gradient(from 210deg, transparent 0 55%, rgba(0,135,58,.9) 62%, rgba(252,171,10,.95) 72%, rgba(255,255,255,.95) 80%, transparent 88%); -webkit-mask: radial-gradient(circle, transparent 66%, #000 67%, #000 69%, transparent 70%); mask: radial-gradient(circle, transparent 66%, #000 67%, #000 69%, transparent 70%); filter: blur(1px); animation: ring 14s linear infinite; }
+@keyframes ring { to { transform: rotate(360deg); } }
+.beam { position: absolute; height: 110px; width: 70%; filter: blur(22px); opacity: .75; pointer-events: none; }
+.beam-l { left: -20%; top: 440px; transform: rotate(-13deg); background: linear-gradient(90deg, transparent, rgba(0,135,58,.55), rgba(252,171,10,.4), transparent); }
+.beam-r { right: -20%; top: 400px; transform: rotate(13deg); background: linear-gradient(90deg, transparent, rgba(0,58,155,.7), rgba(79,123,255,.5), transparent); }
+.float { animation: floaty 7s ease-in-out infinite; }
+@keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.shimmer { background: linear-gradient(100deg, var(--s241-gold) 30%, #fff 50%, var(--s241-gold) 70%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shimmer 5s linear infinite; }
+@keyframes shimmer { from { background-position: 150% 0; } to { background-position: -100% 0; } }
+.bigcount { background: linear-gradient(180deg, #fff, var(--s241-gold)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.outline { -webkit-text-stroke: 1.5px rgba(255,255,255,.55); color: transparent; }
+
+/* Spotlight et inclinaison au pointeur */
+.spot { position: relative; overflow: hidden; }
+.spot::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .3s; background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.16), transparent 60%); }
+.spot:hover::before { opacity: 1; }
+.tilt { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .2s var(--ease-soft); will-change: transform; }
+
+/* Graphiques qui se dessinent à l'apparition */
+@media (scripting: enabled) {
+  .draw { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1500ms var(--ease-soft) .3s; }
+  .in .draw { stroke-dashoffset: 0; }
+  .pop { opacity: 0; transform: scale(.3); transform-box: fill-box; transform-origin: center; transition: opacity .5s, transform .5s var(--ease-soft); transition-delay: var(--pd, .6s); }
+  .in .pop { opacity: 1; transform: scale(1); }
+}
+
+/* Ligne de parcours qui se remplit au défilement */
+.tl-track { position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: rgba(0,12,48,.12); }
+.tl-line { position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: linear-gradient(var(--s241-green), var(--s241-gold), var(--s241-royal)); transform-origin: top; }
+@supports (animation-timeline: view()) {
+  .tl-line { animation: grow linear both; animation-timeline: view(); animation-range: entry 20% cover 70%; }
+  @keyframes grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+}
+
+/* Brillance au survol des boutons principaux */
+.btn-primary { overflow: hidden; }
+.btn-primary::before { content: ""; position: absolute; inset: 0; transform: translateX(-120%) skewX(-20deg); background: linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent); width: 50%; transition: transform .6s var(--ease-soft); }
+.btn-primary:hover::before { transform: translateX(260%) skewX(-20deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition-duration: 1ms !important;
+  }
+  .reveal:not(.in), .mask-reveal:not(.in) {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+}
+
+.check { stroke-dasharray: 1; animation: check-in .9s .2s both; }
+@keyframes check-in { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
