@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { PageHero } from "@/components/sections/PageHero";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { Reveal } from "@/components/ui/Reveal";
@@ -67,7 +68,7 @@ export default function Page() {
             <figure className="glass mt-6 p-6">
               {/* À VALIDER par la direction : texte provisoire, photo du fondateur à fournir */}
               <blockquote className="text-lg text-white/90">« {founderWord} »</blockquote>
-              <figcaption className="mt-4 font-bold">{founder.name} <span className="font-normal text-white/80">· {founder.role}</span></figcaption>
+              <figcaption className="mt-4 font-bold">{founder.role} <span className="font-normal text-white/80">· <Link href="/equipe" className="underline underline-offset-4">Voir l'équipe</Link></span></figcaption>
             </figure>
           </Reveal>
           <div>

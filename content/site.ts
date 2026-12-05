@@ -18,7 +18,27 @@ export const WA_INFO = "Bonjour Sporting 241, je souhaite avoir des informations
 export const WA_PARTNER = "Bonjour, je souhaite proposer un partenariat à Sporting 241.";
 export const WA_SCHOOL = "Bonjour, je souhaite un programme ou un événement sur mesure pour notre structure.";
 
-export const founder = { name: "Lucas EKOGHE MENGUE", role: "Fondateur et gérant" };
+// Équipe : fournie par la direction (organigramme + photos le 05/12/2026). Fondateur indiqué par le client.
+// CONFLIT À CONFIRMER : l'organigramme nomme aussi Lucas EKOGHE MENGUE « Dirigeant, Fondateur et Président ».
+export const founder = { name: "MBA OVONO Ludovic", role: "Fondateur" };
+export const president = { name: "Lucas EKOGHE MENGUE", role: "Dirigeant et Président" };
+
+export type Member = { name: string; role: string; img: string; alt: string };
+export const team: Member[] = [
+  { name: "MBA OVONO Ludovic", role: "Fondateur et responsable logistique", img: "/images/equipe-ludovic-mba-ovono.webp", alt: "Portrait de MBA OVONO Ludovic, en costume bleu marine, lunettes rondes, sur fond gris" },
+  { name: "KOUOYO KAH Jones Nivael", role: "Directeur des opérations", img: "/images/equipe-jones-kouoyo-kah.webp", alt: "Portrait de KOUOYO KAH Jones Nivael, en chemise blanche et cravate beige, sur fond gris" },
+  { name: "NGOUBADJAMBO Richard", role: "Directeur technique", img: "/images/equipe-richard-ngoubadjambo.webp", alt: "Portrait de NGOUBADJAMBO Richard, en chemise bordeaux et lunettes noires, dans un bureau" },
+  { name: "SANDZA DINGHT Junior", role: "Technicien supérieur en électronique et informatique industrielle", img: "/images/equipe-junior-sandza-dinght.webp", alt: "Portrait de SANDZA DINGHT Junior, en chemise rose et lunettes rondes, sur fond blanc" },
+];
+
+// Organisation fonctionnelle (organigramme interne). `who` = personne déjà présentée plus haut.
+export const directions: { name: string; roles: { role: string; who?: string }[] }[] = [
+  { name: "Secrétariat administratif et financier", roles: [{ role: "Secrétaire administratif et financier" }] },
+  { name: "Direction des ressources humaines", roles: [{ role: "Directeur des ressources humaines" }] },
+  { name: "Direction marketing et communication", roles: [{ role: "Directeur marketing et communication" }, { role: "Infographe" }, { role: "Photographe vidéaste" }, { role: "Community manager" }] },
+  { name: "Direction technique", roles: [{ role: "Directeur technique", who: "NGOUBADJAMBO Richard" }, { role: "Technicien supérieur en électronique et informatique industrielle", who: "SANDZA DINGHT Junior" }, { role: "Développeur full stack, applications mobiles et intelligence artificielle" }] },
+  { name: "Direction des opérations", roles: [{ role: "Directeur des opérations", who: "KOUOYO KAH Jones Nivael" }, { role: "Responsable logistique", who: "MBA OVONO Ludovic" }, { role: "Responsable accueil clientèle" }, { role: "Responsable QHSE" }] },
+];
 
 export const nav = [
   { href: "/poles", label: "Pôles" },
