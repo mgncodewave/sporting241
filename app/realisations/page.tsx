@@ -25,14 +25,14 @@ export default function Page() {
         <div className={`${wrap} space-y-10`}>
           {cases.map((c, i) => (
             <Reveal key={c.title}>
-              <article className={`glass spot grid gap-6 p-5 md:p-8 lg:grid-cols-[0.45fr_1fr] lg:items-center ${i % 2 ? "lg:[&>div:first-child]:order-2" : ""}`}>
+              <article className={`glass spot grid gap-6 p-5 md:p-8 lg:items-center ${i % 2 ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,0.4fr)] lg:[&>div:first-child]:order-2" : "lg:grid-cols-[minmax(0,0.4fr)_minmax(0,1fr)]"}`}>
                 <div data-tilt className="tilt mx-auto w-full max-w-[16rem]">
                   <Image src={c.img.src} alt={c.img.alt} width={c.img.w} height={c.img.h} sizes="256px" loading="lazy" className="aspect-[4/5] w-full rounded-card object-cover object-top ring-1 ring-white/20" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <Eyebrow n={c.n}>{c.date}</Eyebrow>
                   <h2 className="display text-2xl sm:text-3xl">{c.title}</h2>
-                  <dl className="mt-4 grid gap-3 sm:grid-cols-3">
+                  <dl className="mt-4 grid grid-cols-1 gap-3 xl:grid-cols-[repeat(3,minmax(0,1fr))] [&_dd]:break-words [&_dd]:hyphens-auto">
                     <div className="rounded-card bg-[#0a1741]/80 p-4"><dt className="text-sm font-bold text-gold">Contexte</dt><dd className="mt-1 text-white/90">{c.context}</dd></div>
                     <div className="rounded-card bg-[#0a1741]/80 p-4"><dt className="text-sm font-bold text-gold">Ce qui a été fait</dt><dd className="mt-1 text-white/90">{c.done}</dd></div>
                     <div className="rounded-card bg-[#0a1741]/80 p-4"><dt className="text-sm font-bold text-gold">Résultat chiffré</dt><dd className="mt-1 text-white/75">À venir, après vérification.</dd></div>
