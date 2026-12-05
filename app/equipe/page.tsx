@@ -6,7 +6,7 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { Eyebrow } from "@/components/ui/Decor";
 import { Reveal } from "@/components/ui/Reveal";
 import { h2, wrap } from "@/components/ui/styles";
-import { SITE_URL, directions, founder, partnerTypes, president, team, WA_PARTNER } from "@/content/site";
+import { LINKEDIN_SOON, SITE_URL, directions, founder, partnerTypes, president, team, WA_PARTNER } from "@/content/site";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta("L'équipe Sporting 241 | Les visages du sport gabonais", "Rencontrez l'équipe de Sporting 241, entreprise gabonaise de développement par le sport : fondateur, directions et organisation.", "/equipe");
@@ -17,7 +17,7 @@ export default function Page() {
       <JsonLd data={{
         "@context": "https://schema.org", "@type": "Organization", name: "Sporting 241", url: SITE_URL,
         founder: { "@type": "Person", name: founder.name, jobTitle: founder.role },
-        employee: team.map((m) => ({ "@type": "Person", name: m.name, jobTitle: m.role, image: `${SITE_URL}${m.img}` })),
+        employee: team.map((m) => ({ "@type": "Person", name: m.name, jobTitle: m.role, image: `${SITE_URL}${m.img}`, ...(m.linkedin && { sameAs: [m.linkedin] }) })),
       }} />
       <PageHero path="/equipe" crumb="Équipe" title="Les personnes derrière" accent="Sporting 241" intro="Une équipe gabonaise engagée pour le sport, l'éducation et le développement de la jeunesse." chips={["Sport", "Éducation", "Développement"]} />
 
@@ -34,6 +34,11 @@ export default function Page() {
                       {m.name === founder.name && <span className="rounded-full bg-cta px-3 py-1 text-xs font-bold text-navy">Fondateur</span>}
                       <h3 className="mt-2 text-lg font-bold">{m.name}</h3>
                       <p className="mt-1 text-sm text-gold">{m.role}</p>
+                      {m.linkedin ? (
+                        <a href={m.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`Profil LinkedIn de ${m.name} (nouvel onglet)`} className="btn btn-ghost mt-4 !min-h-11 w-full text-sm">LinkedIn</a>
+                      ) : (
+                        <Link href={LINKEDIN_SOON} rel="nofollow" aria-label={`Profil LinkedIn de ${m.name} (bientôt disponible)`} className="btn btn-ghost mt-4 !min-h-11 w-full text-sm">LinkedIn</Link>
+                      )}
                     </div>
                   </article>
                 </Reveal>

@@ -23,11 +23,13 @@ export const WA_SCHOOL = "Bonjour, je souhaite un programme ou un événement su
 export const founder = { name: "MBA OVONO Ludovic", role: "Fondateur" };
 export const president = { name: "Lucas EKOGHE MENGUE", role: "Dirigeant et Président" };
 
-export type Member = { name: string; role: string; img: string; alt: string };
+export type Member = { name: string; role: string; img: string; alt: string; linkedin?: string };
+// Profils LinkedIn : seul celui du directeur technique est fourni. Les autres mènent à la 404 en attendant, à remplacer ici.
+export const LINKEDIN_SOON = "/profil-bientot-disponible";
 export const team: Member[] = [
   { name: "MBA OVONO Ludovic", role: "Fondateur et responsable logistique", img: "/images/equipe-ludovic-mba-ovono.webp", alt: "Portrait de MBA OVONO Ludovic, en costume bleu marine, lunettes rondes, sur fond gris" },
   { name: "KOUOYO KAH Jones Nivael", role: "Directeur des opérations", img: "/images/equipe-jones-kouoyo-kah.webp", alt: "Portrait de KOUOYO KAH Jones Nivael, en chemise blanche et cravate beige, sur fond gris" },
-  { name: "NGOUBADJAMBO Richard", role: "Directeur technique", img: "/images/equipe-richard-ngoubadjambo.webp", alt: "Portrait de NGOUBADJAMBO Richard, en chemise bordeaux et lunettes noires, dans un bureau" },
+  { name: "NGOUBADJAMBO Richard", role: "Directeur technique", linkedin: "https://www.linkedin.com/in/richard-ngoubadjambo-239244325/", img: "/images/equipe-richard-ngoubadjambo.webp", alt: "Portrait de NGOUBADJAMBO Richard, en chemise bordeaux et lunettes noires, dans un bureau" },
   { name: "SANDZA DINGHT Junior", role: "Technicien supérieur en électronique et informatique industrielle", img: "/images/equipe-junior-sandza-dinght.webp", alt: "Portrait de SANDZA DINGHT Junior, en chemise rose et lunettes rondes, sur fond blanc" },
 ];
 
