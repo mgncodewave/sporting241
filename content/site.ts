@@ -18,16 +18,18 @@ export const WA_INFO = "Bonjour Sporting 241, je souhaite avoir des informations
 export const WA_PARTNER = "Bonjour, je souhaite proposer un partenariat à Sporting 241.";
 export const WA_SCHOOL = "Bonjour, je souhaite un programme ou un événement sur mesure pour notre structure.";
 
-// Équipe : fournie par la direction (organigramme + photos le 05/12/2026). Fondateur indiqué par le client.
-// CONFLIT À CONFIRMER : l'organigramme nomme aussi Lucas EKOGHE MENGUE « Dirigeant, Fondateur et Président ».
-export const founder = { name: "MBA OVONO Ludovic", role: "Fondateur" };
-export const president = { name: "Lucas EKOGHE MENGUE", role: "Dirigeant et Président", linkedin: "https://www.linkedin.com/in/lucas-ekoghe-mengue-25241b387" };
+// Équipe : fournie par la direction (organigramme + photos, 05/12/2026). Fondateur et gérant confirmé par le client : Lucas EKOGHE MENGUE.
+export const founder = {
+  name: "EKOGHE MENGUE Lucas", role: "Fondateur et Gérant",
+  linkedin: "https://www.linkedin.com/in/lucas-ekoghe-mengue-25241b387",
+};
 
 export type Member = { name: string; role: string; img: string; alt: string; linkedin?: string };
 // Profils LinkedIn : seul celui du directeur technique est fourni. Les autres mènent à la 404 en attendant, à remplacer ici.
 export const LINKEDIN_SOON = "/profil-bientot-disponible";
 export const team: Member[] = [
-  { name: "MBA OVONO Ludovic", role: "Fondateur et responsable logistique", img: "/images/equipe-ludovic-mba-ovono.webp", alt: "Portrait de MBA OVONO Ludovic, en costume bleu marine, lunettes rondes, sur fond gris" },
+  { name: "EKOGHE MENGUE Lucas", role: "Fondateur et Gérant", linkedin: founder.linkedin, img: "/images/equipe-lucas-ekoghe-mengue.webp", alt: "Portrait de EKOGHE MENGUE Lucas, en costume bleu et cravate rayée, dans un bureau lumineux" },
+  { name: "MBA OVONO Ludovic", role: "Directeur logistique", img: "/images/equipe-ludovic-mba-ovono.webp", alt: "Portrait de MBA OVONO Ludovic, en costume bleu marine, lunettes rondes, sur fond gris" },
   { name: "KOUOYO KAH Jones Nivael", role: "Directeur des opérations", img: "/images/equipe-jones-kouoyo-kah.webp", alt: "Portrait de KOUOYO KAH Jones Nivael, en chemise blanche et cravate beige, sur fond gris" },
   { name: "NGOUBADJAMBO Richard", role: "Directeur technique", linkedin: "https://www.linkedin.com/in/richard-ngoubadjambo-239244325/", img: "/images/equipe-richard-ngoubadjambo.webp", alt: "Portrait de NGOUBADJAMBO Richard, en chemise bordeaux et lunettes noires, dans un bureau" },
   { name: "SANDZA DINGHT Junior", role: "Technicien supérieur en électronique et informatique industrielle", img: "/images/equipe-junior-sandza-dinght.webp", alt: "Portrait de SANDZA DINGHT Junior, en chemise rose et lunettes rondes, sur fond blanc" },
@@ -39,7 +41,7 @@ export const directions: { name: string; roles: { role: string; who?: string }[]
   { name: "Direction des ressources humaines", roles: [{ role: "Directeur des ressources humaines" }] },
   { name: "Direction marketing et communication", roles: [{ role: "Directeur marketing et communication" }, { role: "Infographe" }, { role: "Photographe vidéaste" }, { role: "Community manager" }] },
   { name: "Direction technique", roles: [{ role: "Directeur technique", who: "NGOUBADJAMBO Richard" }, { role: "Technicien supérieur en électronique et informatique industrielle", who: "SANDZA DINGHT Junior" }, { role: "Développeur full stack, applications mobiles et intelligence artificielle" }] },
-  { name: "Direction des opérations", roles: [{ role: "Directeur des opérations", who: "KOUOYO KAH Jones Nivael" }, { role: "Responsable logistique", who: "MBA OVONO Ludovic" }, { role: "Responsable accueil clientèle" }, { role: "Responsable QHSE" }] },
+  { name: "Direction des opérations", roles: [{ role: "Directeur des opérations", who: "KOUOYO KAH Jones Nivael" }, { role: "Directeur logistique", who: "MBA OVONO Ludovic" }, { role: "Responsable accueil clientèle" }, { role: "Responsable QHSE" }] },
 ];
 
 export const nav = [

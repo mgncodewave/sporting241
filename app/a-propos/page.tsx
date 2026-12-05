@@ -66,9 +66,9 @@ export default function Page() {
           <Reveal>
             <h2 className={h2}>Le mot du <span className="text-gold">fondateur</span></h2>
             <figure className="glass mt-6 p-6">
-              {/* À VALIDER par la direction : texte provisoire, photo du fondateur à fournir */}
+              {/* À VALIDER par la direction : texte provisoire issu de l'ancien site, attribué à Lucas EKOGHE MENGUE (fondateur et gérant), à faire valider par la direction */}
               <blockquote className="text-lg text-white/90">« {founderWord} »</blockquote>
-              <figcaption className="mt-4 font-bold">{founder.role} <span className="font-normal text-white/80">· <Link href="/equipe" className="underline underline-offset-4">Voir l'équipe</Link></span></figcaption>
+              <figcaption className="mt-4 font-bold">{founder.name} · {founder.role} <span className="font-normal text-white/80">· <Link href="/equipe" className="underline underline-offset-4">Voir l'équipe</Link></span></figcaption>
             </figure>
           </Reveal>
           <div>
