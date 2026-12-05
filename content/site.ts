@@ -21,7 +21,7 @@ export const WA_SCHOOL = "Bonjour, je souhaite un programme ou un événement su
 // Équipe : fournie par la direction (organigramme + photos le 05/12/2026). Fondateur indiqué par le client.
 // CONFLIT À CONFIRMER : l'organigramme nomme aussi Lucas EKOGHE MENGUE « Dirigeant, Fondateur et Président ».
 export const founder = { name: "MBA OVONO Ludovic", role: "Fondateur" };
-export const president = { name: "Lucas EKOGHE MENGUE", role: "Dirigeant et Président" };
+export const president = { name: "Lucas EKOGHE MENGUE", role: "Dirigeant et Président", linkedin: "https://www.linkedin.com/in/lucas-ekoghe-mengue-25241b387" };
 
 export type Member = { name: string; role: string; img: string; alt: string; linkedin?: string };
 // Profils LinkedIn : seul celui du directeur technique est fourni. Les autres mènent à la 404 en attendant, à remplacer ici.

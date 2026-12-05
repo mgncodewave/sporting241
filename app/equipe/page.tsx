@@ -48,7 +48,8 @@ export default function Page() {
           <Reveal>
             <div className="glass spot mt-6 flex items-center gap-4 p-5">
               <Image src="/images/logo-sporting241.jpg" alt="Sporting 241" width={64} height={64} className="size-16 shrink-0 rounded-full bg-white object-contain" />
-              <div><p className="text-sm font-bold text-gold">{president.role}</p><p className="text-lg font-bold">{president.name}</p></div>
+              <div className="min-w-0 flex-1"><p className="text-sm font-bold text-gold">{president.role}</p><p className="text-lg font-bold">{president.name}</p></div>
+              <a href={president.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`Profil LinkedIn de ${president.name} (nouvel onglet)`} className="btn btn-ghost !min-h-11 shrink-0 text-sm">LinkedIn</a>
             </div>
           </Reveal>
         </div>
