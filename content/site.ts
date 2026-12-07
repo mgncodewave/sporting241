@@ -32,7 +32,7 @@ export const team: Member[] = [
   { name: "MBA OVONO Ludovic", role: "Assistant logistique", img: "/images/equipe-ludovic-mba-ovono.webp", alt: "Portrait de MBA OVONO Ludovic, en costume bleu marine, lunettes rondes, sur fond gris" },
   { name: "KOUOYO KAH Jones Nivael", role: "Responsables des opérations", linkedin: "https://www.linkedin.com/in/jones-nivael-kouoyo-kah-b6b4362b2", img: "/images/equipe-jones-kouoyo-kah.webp", alt: "Portrait de KOUOYO KAH Jones Nivael, en chemise blanche et cravate beige, sur fond gris" },
   { name: "NGOUBADJAMBO Richard", role: "Directeur technique", linkedin: "https://www.linkedin.com/in/richard-ngoubadjambo-239244325/", img: "/images/equipe-richard-ngoubadjambo.webp", alt: "Portrait de NGOUBADJAMBO Richard, en chemise bordeaux et lunettes noires, dans un bureau" },
-  { name: "SANDZA DINGHT Junior", role: "Technicien supérieur en électronique et informatique industrielle", img: "/images/equipe-junior-sandza-dinght.webp", alt: "Portrait de SANDZA DINGHT Junior, en chemise rose et lunettes rondes, sur fond blanc" },
+  { name: "SANDZA DINGHT Junior", role: "Technicien supérieur en électronique et informatique industrielle", linkedin: "https://www.linkedin.com/in/junior-sandza-dinght-98258638a", img: "/images/equipe-junior-sandza-dinght.webp", alt: "Portrait de SANDZA DINGHT Junior, en chemise rose et lunettes rondes, sur fond blanc" },
 ];
 
 // Organisation fonctionnelle (organigramme interne). `who` = personne déjà présentée plus haut.
