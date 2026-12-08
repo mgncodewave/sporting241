@@ -33,6 +33,7 @@ export const team: Member[] = [
   { name: "KOUOYO KAH Jones Nivael", role: "Responsables des opérations", linkedin: "https://www.linkedin.com/in/jones-nivael-kouoyo-kah-b6b4362b2", img: "/images/equipe-jones-kouoyo-kah.webp", alt: "Portrait de KOUOYO KAH Jones Nivael, en chemise blanche et cravate beige, sur fond gris" },
   { name: "NGOUBADJAMBO Richard", role: "Directeur technique", linkedin: "https://www.linkedin.com/in/richard-ngoubadjambo-239244325/", img: "/images/equipe-richard-ngoubadjambo.webp", alt: "Portrait de NGOUBADJAMBO Richard, en chemise bordeaux et lunettes noires, dans un bureau" },
   { name: "SANDZA DINGHT Junior", role: "Technicien supérieur en électronique et informatique industrielle", linkedin: "https://www.linkedin.com/in/junior-sandza-dinght-98258638a", img: "/images/equipe-junior-sandza-dinght.webp", alt: "Portrait de SANDZA DINGHT Junior, en chemise rose et lunettes rondes, sur fond blanc" },
+  { name: "Olivier Kinga Delalain", role: "Développeur Fullstack", linkedin: "https://www.linkedin.com/in/olivier-kinga-delalain-887820219", img: "/images/equipe-olivier-kinga-delalain.webp", alt: "Portrait de Olivier Kinga Delalain, en costume bleu marine et lunettes, bras croisés, sur fond gris clair" },
 ];
 
 // Organisation fonctionnelle (organigramme interne). `who` = personne déjà présentée plus haut.
@@ -40,7 +41,7 @@ export const directions: { name: string; roles: { role: string; who?: string }[]
   { name: "Secrétariat administratif et financier", roles: [{ role: "Secrétaire administratif et financier" }] },
   { name: "Direction des ressources humaines", roles: [{ role: "Directeur des ressources humaines" }] },
   { name: "Direction marketing et communication", roles: [{ role: "Directeur marketing et communication" }, { role: "Infographe" }, { role: "Photographe vidéaste" }, { role: "Community manager" }] },
-  { name: "Direction technique", roles: [{ role: "Directeur technique", who: "NGOUBADJAMBO Richard" }, { role: "Technicien supérieur en électronique et informatique industrielle", who: "SANDZA DINGHT Junior" }, { role: "Développeur full stack, applications mobiles et intelligence artificielle" }] },
+  { name: "Direction technique", roles: [{ role: "Directeur technique", who: "NGOUBADJAMBO Richard" }, { role: "Technicien supérieur en électronique et informatique industrielle", who: "SANDZA DINGHT Junior" }, { role: "Développeur full stack, applications mobiles et intelligence artificielle", who: "Olivier Kinga Delalain" }] },
   { name: "Direction des opérations", roles: [{ role: "Responsables des opérations", who: "KOUOYO KAH Jones Nivael" }, { role: "Assistant logistique", who: "MBA OVONO Ludovic" }, { role: "Responsable accueil clientèle" }, { role: "Responsable QHSE" }] },
 ];
 
